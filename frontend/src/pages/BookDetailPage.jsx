@@ -5,11 +5,13 @@ import { getBookById } from '../api/booksApi';
 const DEFAULT_IMAGE =
   'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=60';
 
-function BookDetailPage() {
+function BookDetailPage({ user }) {
   const { id } = useParams();
   const [book, setBook] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+
+  const isBookkeeper = user?.roles?.includes('ROLE_BOOKKEEPER');
 
   useEffect(() => {
     async function loadDetail() {
@@ -34,9 +36,16 @@ function BookDetailPage() {
     <section>
       <div className="header-row">
         <h2>Chi Tiết Sách</h2>
-        <Link className="btn" to="/">
-          Quay lại
-        </Link>
+        <div className="button-group">
+          <Link className="btn" to="/">
+            Quay lại
+          </Link>
+          {isBookkeeper && (
+            <Link className="btn primary" to={`/books/${id}/edit`}>
+              Chỉnh sửa
+            </Link>
+          )}
+        </div>
       </div>
 
       {book && (

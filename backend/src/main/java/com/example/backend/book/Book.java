@@ -21,37 +21,37 @@ public class Book {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank(message = "Title is required")
-    @Size(max = 255, message = "Title must be at most 255 characters")
+    @NotBlank(message = "Tên sách không được để trống")
+    @Size(max = 255, message = "Tên sách không được quá 255 ký tự")
     @Column(nullable = false, length = 255)
     private String title;
 
-    @NotBlank(message = "Author is required")
-    @Size(max = 150, message = "Author must be at most 150 characters")
+    @NotBlank(message = "Tác giả không được để trống")
+    @Size(max = 150, message = "Tác giả không được quá 150 ký tự")
     @Column(nullable = false, length = 150)
     private String author;
 
-    @Size(max = 100, message = "Category must be at most 100 characters")
+    @Size(max = 100, message = "Thể loại không được quá 100 ký tự")
     @Column(length = 100)
     private String category;
 
-    @Size(max = 150, message = "Publisher must be at most 150 characters")
+    @Size(max = 150, message = "Nhà xuất bản không được quá 150 ký tự")
     @Column(length = 150)
     private String publisher;
 
-    @Min(value = 1000, message = "Published year must be valid")
-    @Max(value = 2100, message = "Published year must be valid")
+    @Min(value = 1000, message = "Năm xuất bản phải từ năm 1000")
+    @Max(value = 2100, message = "Năm xuất bản không hợp lệ")
     @Column(name = "published_year")
     private Integer publishedYear;
 
-    @Min(value = 0, message = "Quantity cannot be negative")
+    @Min(value = 0, message = "Số lượng không được âm")
     @Column(nullable = false)
     private Integer quantity = 0;
 
     @Column(columnDefinition = "TEXT")
     private String description;
 
-    @Size(max = 255, message = "Image URL must be at most 255 characters")
+    @Size(max = 255, message = "Link ảnh không được quá 255 ký tự")
     @Column(name = "image_url", length = 255)
     private String imageUrl;
 

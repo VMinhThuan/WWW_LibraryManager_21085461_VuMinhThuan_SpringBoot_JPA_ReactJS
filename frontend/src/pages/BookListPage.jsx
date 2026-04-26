@@ -3,12 +3,14 @@ import { Link } from 'react-router-dom';
 import BookTable from '../components/BookTable';
 import { deleteBook, getBooks, searchBooks } from '../api/booksApi';
 
-function BookListPage() {
+function BookListPage({ user }) {
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [keyword, setKeyword] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+
+  const isBookkeeper = user?.roles?.includes('ROLE_BOOKKEEPER');
 
   async function loadBooks() {
     try {
@@ -59,9 +61,11 @@ function BookListPage() {
     <section>
       <div className="header-row">
         <h1>Quản Lý Sách</h1>
-        <Link className="btn primary" to="/books/new">
-          + Thêm sách
-        </Link>
+        {isBookkeeper && (
+          <Link className="btn primary" to="/books/new">
+            + Thêm sách
+          </Link>
+        )}
       </div>
 
       <form className="search-bar" onSubmit={handleSearch}>
@@ -78,7 +82,7 @@ function BookListPage() {
       {message && <p className="success-text">{message}</p>}
       {error && <p className="error-text">{error}</p>}
 
-      {loading ? <p>Đang tải dữ liệu...</p> : <BookTable books={books} onDelete={handleDelete} />}
+      {loading ? <p>Đang tải dữ liệu...</p> : <BookTable books={books} onDelete={handleDelete} isBookkeeper={isBookkeeper} />}
     </section>
   );
 }

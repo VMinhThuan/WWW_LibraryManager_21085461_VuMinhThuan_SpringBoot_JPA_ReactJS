@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 const DEFAULT_IMAGE =
   'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=300&q=60';
 
-function BookTable({ books, onDelete }) {
+function BookTable({ books, onDelete, isBookkeeper }) {
   if (books.length === 0) {
     return <p>Không có dữ liệu sách.</p>;
   }
@@ -48,12 +48,16 @@ function BookTable({ books, onDelete }) {
                 <Link className="btn" to={`/books/${book.id}`}>
                   Chi tiết
                 </Link>
-                <Link className="btn" to={`/books/${book.id}/edit`}>
-                  Sửa
-                </Link>
-                <button className="btn danger" type="button" onClick={() => onDelete(book.id)}>
-                  Xóa
-                </button>
+                {isBookkeeper && (
+                  <>
+                    <Link className="btn" to={`/books/${book.id}/edit`}>
+                      Sửa
+                    </Link>
+                    <button className="btn danger" type="button" onClick={() => onDelete(book.id)}>
+                      Xóa
+                    </button>
+                  </>
+                )}
               </td>
             </tr>
           ))}
