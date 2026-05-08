@@ -1,6 +1,6 @@
 package com.example.backend.user;
 
 public enum Role {
-    ROLE_STUDENT,
-    ROLE_BOOKKEEPER
+    ROLE_USER,
+    ROLE_ADMIN
 }

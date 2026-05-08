@@ -24,6 +24,28 @@ public class AuthController {
     @Autowired
     JwtUtils jwtUtils;
 
+    @Autowired
+    com.example.backend.user.UserRepository userRepository;
+
+    @Autowired
+    org.springframework.security.crypto.password.PasswordEncoder passwordEncoder;
+
+    @PostMapping("/register")
+    public ResponseEntity<?> registerUser(@Valid @RequestBody LoginRequest registerRequest) {
+        if (userRepository.existsByUsername(registerRequest.getUsername())) {
+            return ResponseEntity.badRequest().body(java.util.Map.of("message", "Error: Username is already taken!"));
+        }
+
+        com.example.backend.user.User user = new com.example.backend.user.User(
+                registerRequest.getUsername(),
+                passwordEncoder.encode(registerRequest.getPassword()),
+                com.example.backend.user.Role.ROLE_USER);
+
+        userRepository.save(user);
+
+        return ResponseEntity.ok(java.util.Map.of("message", "User registered successfully!"));
+    }
+
     @PostMapping("/login")
     public ResponseEntity<?> authenticateUser(@Valid @RequestBody LoginRequest loginRequest) {
 

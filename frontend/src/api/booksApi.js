@@ -76,6 +76,15 @@ export async function searchBooks(keyword) {
   return handleResponse(response);
 }
 
+export async function register(username, password) {
+    const response = await fetch(`${API_BASE_URL}/auth/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+    });
+    return handleResponse(response);
+}
+
 export async function login(username, password) {
     const response = await fetch(`${API_BASE_URL}/auth/login`, {
         method: 'POST',
@@ -95,4 +104,42 @@ export function logout() {
 
 export function getCurrentUser() {
     return JSON.parse(localStorage.getItem('user'));
+}
+
+export async function chatWithAI(message) {
+  const response = await fetch(`${API_BASE_URL}/chatbot/chat?message=${encodeURIComponent(message)}`, {
+    headers: getAuthHeader()
+  });
+  return handleResponse(response);
+}
+
+export async function createOrder(items) {
+  const response = await fetch(`${API_BASE_URL}/orders`, {
+    method: 'POST',
+    headers: { 
+        ...getAuthHeader(),
+        'Content-Type': 'application/json' 
+    },
+    body: JSON.stringify({ items }),
+  });
+  return handleResponse(response);
+}
+
+export async function getUsers() {
+  const response = await fetch(`${API_BASE_URL}/users`, {
+    headers: getAuthHeader()
+  });
+  return handleResponse(response);
+}
+
+export async function createUserAccount(payload) {
+  const response = await fetch(`${API_BASE_URL}/users`, {
+    method: 'POST',
+    headers: { 
+        ...getAuthHeader(),
+        'Content-Type': 'application/json' 
+    },
+    body: JSON.stringify(payload),
+  });
+  return handleResponse(response);
 }

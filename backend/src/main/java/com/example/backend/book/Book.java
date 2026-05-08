@@ -48,6 +48,18 @@ public class Book {
     @Column(nullable = false)
     private Integer quantity = 0;
 
+    @Min(value = 0, message = "Giá tiền không được âm")
+    @Column(nullable = false)
+    private Double price = 0.0;
+
+    @Size(max = 50, message = "Vị trí không được quá 50 ký tự")
+    @Column(length = 50)
+    private String location;
+
+    @Size(max = 20, message = "Trạng thái không được quá 20 ký tự")
+    @Column(length = 20)
+    private String status;
+
     @Column(columnDefinition = "TEXT")
     private String description;
 
@@ -131,6 +143,30 @@ public class Book {
 
     public void setImageUrl(String imageUrl) {
         this.imageUrl = imageUrl;
+    }
+
+    public Double getPrice() {
+        return price;
+    }
+
+    public void setPrice(Double price) {
+        this.price = price;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     public LocalDateTime getCreatedAt() {

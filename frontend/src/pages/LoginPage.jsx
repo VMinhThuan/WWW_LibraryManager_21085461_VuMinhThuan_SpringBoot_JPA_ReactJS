@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { login } from '../api/booksApi';
 
 const LoginPage = ({ onLogin }) => {
@@ -55,11 +55,15 @@ const LoginPage = ({ onLogin }) => {
           </div>
           <button type="submit" className="btn btn-primary mt-4 w-100">Đăng nhập</button>
           
+          <div className="mt-4 text-center">
+            <p>Chưa có tài khoản? <Link to="/register">Đăng ký ngay</Link></p>
+          </div>
+          
           <div className="mt-4">
-            <small>Tài khoản dùng thử:</small>
+            <small>Tài khoản dùng thử mới:</small>
             <ul>
-              <li><small>Sinh viên (Student): <strong>student</strong> / student123</small></li>
-              <li><small>Thủ thư (Bookkeeper): <strong>bookkeeper</strong> / bookkeeper123</small></li>
+              <li><small>Người dùng (User): <strong>user</strong> / user123</small></li>
+              <li><small>Quản trị viên (Admin): <strong>admin</strong> / admin123</small></li>
             </ul>
           </div>
         </form>

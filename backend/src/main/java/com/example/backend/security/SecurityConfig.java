@@ -55,8 +55,11 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth ->
                         auth.requestMatchers("/api/auth/**").permitAll()
-                                .requestMatchers(HttpMethod.GET, "/api/books/**").hasAnyAuthority("ROLE_STUDENT", "ROLE_BOOKKEEPER")
-                                .requestMatchers("/api/books/**").hasAuthority("ROLE_BOOKKEEPER")
+                                .requestMatchers("/api/chatbot/**").permitAll()
+                                .requestMatchers(HttpMethod.GET, "/api/books/**").hasAnyAuthority("ROLE_USER", "ROLE_ADMIN")
+                                .requestMatchers("/api/books/**").hasAuthority("ROLE_ADMIN")
+                                .requestMatchers("/api/orders/**").hasAnyAuthority("ROLE_USER", "ROLE_ADMIN")
+                                .requestMatchers("/api/users/**").hasAuthority("ROLE_ADMIN")
                                 .anyRequest().authenticated()
                 );
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { getBookById } from '../api/booksApi';
+import { getBookById, createOrder } from '../api/booksApi';
 
 const DEFAULT_IMAGE =
   'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=60';
@@ -11,7 +11,7 @@ function BookDetailPage({ user }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  const isBookkeeper = user?.roles?.includes('ROLE_BOOKKEEPER');
+  const isAdmin = user?.roles?.includes('ROLE_ADMIN');
 
   useEffect(() => {
     async function loadDetail() {
@@ -29,6 +29,28 @@ function BookDetailPage({ user }) {
     loadDetail();
   }, [id]);
 
+  const handleBuy = async () => {
+    try {
+      const result = await createOrder([{ bookId: id, quantity: 1 }]);
+      alert('Tạo đơn hàng thành công! Đang chuyển hướng đến trang thanh toán MoMo...');
+      window.location.href = result.payUrl;
+    } catch (err) {
+      alert(err.message || 'Mua sách thất bại');
+    }
+  };
+
+  const handleAddToCart = () => {
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    const existingItem = cart.find(item => item.bookId === id);
+    if (existingItem) {
+      existingItem.quantity += 1;
+    } else {
+      cart.push({ bookId: id, title: book.title, price: book.price, quantity: 1 });
+    }
+    localStorage.setItem('cart', JSON.stringify(cart));
+    alert('Đã thêm vào giỏ hàng!');
+  };
+
   if (loading) return <p>Đang tải dữ liệu...</p>;
   if (error) return <p className="error-text">{error}</p>;
 
@@ -40,10 +62,20 @@ function BookDetailPage({ user }) {
           <Link className="btn" to="/">
             Quay lại
           </Link>
-          {isBookkeeper && (
+          {isAdmin && (
             <Link className="btn primary" to={`/books/${id}/edit`}>
               Chỉnh sửa
             </Link>
+          )}
+          {!isAdmin && (
+            <>
+              <button className="btn success" onClick={handleBuy}>
+                Mua sách
+              </button>
+              <button className="btn primary" onClick={handleAddToCart} style={{ marginLeft: '10px' }}>
+                Thêm vào giỏ
+              </button>
+            </>
           )}
         </div>
       </div>
@@ -78,6 +110,15 @@ function BookDetailPage({ user }) {
             </p>
             <p>
               <strong>Số lượng:</strong> {book.quantity}
+            </p>
+            <p>
+              <strong>Giá:</strong> {book.price ? `${book.price.toLocaleString()} đ` : '-'}
+            </p>
+            <p>
+              <strong>Vị trí:</strong> {book.location || '-'}
+            </p>
+            <p>
+              <strong>Trạng thái:</strong> {book.status || '-'}
             </p>
             <p>
               <strong>Mô tả:</strong> {book.description || '-'}

@@ -21,6 +21,9 @@ function BookTable({ books, onDelete, isBookkeeper }) {
             <th>Nhà xuất bản</th>
             <th>Năm XB</th>
             <th>Số lượng</th>
+            <th>Giá</th>
+            <th>Vị trí</th>
+            <th>Trạng thái</th>
             <th>Thao tác</th>
           </tr>
         </thead>
@@ -44,6 +47,9 @@ function BookTable({ books, onDelete, isBookkeeper }) {
               <td>{book.publisher || '-'}</td>
               <td>{book.publishedYear || '-'}</td>
               <td>{book.quantity}</td>
+              <td>{book.price ? `${book.price.toLocaleString()} đ` : '-'}</td>
+              <td>{book.location || '-'}</td>
+              <td>{book.status || '-'}</td>
               <td className="action-cell">
                 <Link className="btn" to={`/books/${book.id}`}>
                   Chi tiết
